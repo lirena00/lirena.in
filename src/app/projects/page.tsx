@@ -31,8 +31,8 @@ export default function Projects() {
         </div>
 
         <div className="grid grow grid-cols-1 gap-6 sm:grid-cols-2">
-          {projects.map((project, index) => (
-            <ProjectCard key={index} {...project} />
+          {projects.map((project) => (
+            <ProjectCard key={project.title} {...project} />
           ))}
         </div>
       </div>

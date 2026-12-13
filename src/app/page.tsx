@@ -2,7 +2,7 @@
 
 import Head from "next/head";
 import Link from "next/link";
-import { projects } from "~/utils/project";
+import { featuredProjects } from "~/utils/project";
 import { workExperiences } from "~/utils/work";
 import { useScramble } from "use-scramble";
 import { ArrowUpRight, Terminal } from "lucide-react";
@@ -13,6 +13,7 @@ import Header from "~/components/Header";
 import ProjectCard from "~/components/ProjectCard";
 
 import { X } from "~/components/icons/X";
+import { Instagram } from "~/components/icons/Instagram";
 import { Leetcode } from "~/components/icons/Leetcode";
 import { Linkedin } from "~/components/icons/Linkedin";
 import { Mail } from "~/components/icons/Mail";
@@ -225,8 +226,8 @@ export default function HomePage() {
             <SectionTitle title="myProjects" />
 
             <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
-              {projects.slice(0, 4).map((project, index) => (
-                <ProjectCard key={index} {...project} />
+              {featuredProjects.map((project) => (
+                <ProjectCard key={project.title} {...project} />
               ))}
             </div>
 
@@ -249,7 +250,7 @@ export default function HomePage() {
               transition={{ duration: 0.3 }}
               viewport={{ once: true }}
             >
-              <BlogArticles />
+              <BlogArticles limit={2} />
             </motion.div>
 
             <Link
@@ -318,6 +319,11 @@ export default function HomePage() {
                     href: "https://twitter.com/LiReNa00?utm_source=portfolio",
                     icon: <X />,
                     label: "Twitter",
+                  },
+                  {
+                    href: "https://www.instagram.com/lirena00/",
+                    icon: <Instagram aria-hidden="true" />,
+                    label: "Instagram",
                   },
                   {
                     href: "https://leetcode.com/lirena00/?utm_source=portfolio",

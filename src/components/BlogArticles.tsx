@@ -6,8 +6,13 @@ import { ArrowUpRight, Calendar, Clock } from "lucide-react";
 import { motion } from "motion/react";
 import { posts } from "../../.velite";
 
-export function BlogArticles() {
+const publishedPosts = posts
+  .filter((post) => !post.draft)
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+export function BlogArticles({ limit }: { limit?: number }) {
   const [loading, setLoading] = useState(true);
+  const visiblePosts = publishedPosts.slice(0, limit);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -20,7 +25,7 @@ export function BlogArticles() {
   if (loading) {
     return (
       <div className="space-y-4">
-        {[0, 1, 2].map((_, i) => (
+        {Array.from({ length: Math.min(3, visiblePosts.length) }, (_, i) => (
           <div key={i} className="animate-pulse">
             <div className="group relative h-full overflow-hidden rounded-md border border-accent/20 bg-black/40">
               <div className="flex border-b border-accent/20 bg-accent/10 px-3 py-1.5">
@@ -39,11 +44,7 @@ export function BlogArticles() {
     );
   }
 
-  const publishedPosts = posts
-    .filter((post) => !post.draft)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-  if (publishedPosts.length === 0) {
+  if (visiblePosts.length === 0) {
     return (
       <div className="rounded-md border border-accent/20 bg-black/30 p-6 text-center">
         <h3 className="text-accent">No articles found</h3>
@@ -56,7 +57,7 @@ export function BlogArticles() {
 
   return (
     <div className="space-y-4">
-      {publishedPosts.map((post, index) => (
+      {visiblePosts.map((post, index) => (
         <motion.div
           key={post.slug}
           initial={{ opacity: 0, y: 10 }}

@@ -3,9 +3,8 @@ export const workExperiences = [
     company: "LocalHost HQ",
     companyUrl: "https://mocha.email",
     role: "Software Engineer",
-    duration: "Jul 2026 - Present",
-    description:
-      "Building comapny's internal tools for better management.",
+    duration: "Jul 2026 - Oct 2026",
+    description: "Built internal tools for company management.",
   },
   {
     company: "Mocha",
